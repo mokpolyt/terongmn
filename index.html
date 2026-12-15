@@ -202,6 +202,8 @@ function upd(dt){time+=dt;const p=P;if(state==='play'&&!Bo.dead)ft+=dt;if(BN&&(B
   if(p.pt>0){p.pt-=dt;if(!p.hit&&p.pt<.14){p.hit=true;punch(p)}}}
  else p.dt+=dt;
  if(pr.KeyE)tapWP(0,0,1);
+ if((pr.KeyW||pr.ArrowUp||pr.Space)&&state==='play'&&!P.dead){P.jt=(P.jt||0)+1;P.jw=.7;if(P.jt>=3){P.jt=0;P.hp=P.max;burst(P.x,P.y-70,30,['#7dff9a','#fff','#c04bff'],320,.6,-80);txt('FULL LIFE!',P,'#7dff9a')}}
+ if(P.jw>0&&(P.jw-=dt)<=0)P.jt=0;
  for(const k in pr)delete pr[k];
  phys(p,dt);
  if(!p.dead&&p.stomp===2&&p.onG){p.stomp=0;shake=Math.max(shake,18);hitstop=.06;burst(p.x,G,30,['#fff','#c04bff','#ff4db8'],420,.5,-50);
